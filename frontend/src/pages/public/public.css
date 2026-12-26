@@ -1,0 +1,377 @@
+@import "@fontsource/instrument-serif/latin-400.css";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
+@import "@fontsource/plus-jakarta-sans/latin-400.css";
+@import "@fontsource/plus-jakarta-sans/latin-500.css";
+@import "@fontsource/plus-jakarta-sans/latin-600.css";
+@import "@fontsource/plus-jakarta-sans/latin-700.css";
+
+/* The page builder's theme (--s-*) or section color (--t-*) decides every color here. */
+.pub-jahitin,
+.pub-jahitin .jh-paper {
+  --jh-bg: var(--s-bg, #faf8f4);
+  --jh-surface: var(--s-surface, #ffffff);
+  --jh-tint: var(--s-soft, #f1ece2);
+  --jh-ink: var(--s-ink, #15171a);
+  --jh-muted: var(--s-muted, #595e66);
+  --jh-line: var(--s-line, #ded7ca);
+  --jh-line-strong: var(--s-line-strong, #c8bfb0);
+  --jh-primary: var(--s-primary, #b84222);
+  --jh-primary-hover: var(--s-primary-hover, #9c3519);
+  --jh-on: var(--s-on-primary, #ffffff);
+  --jh-accent: var(--s-accent, #b84222);
+  --jh-accent-soft: var(--s-primary-soft, #f7e8e2);
+  --jh-second: var(--s-secondary-text, #1f3a5c);
+  color: var(--jh-ink);
+}
+
+.pub-jahitin .site-tone {
+  --jh-bg: var(--t-bg);
+  --jh-surface: var(--t-card);
+  --jh-tint: var(--t-tint);
+  --jh-ink: var(--t-ink);
+  --jh-muted: var(--t-muted);
+  --jh-line: var(--t-line);
+  --jh-line-strong: color-mix(in srgb, var(--t-ink) 16%, var(--t-line));
+  --jh-primary: var(--t-btn);
+  --jh-primary-hover: color-mix(in srgb, var(--t-btn) 84%, var(--t-ink));
+  --jh-on: var(--t-on);
+  --jh-accent: var(--t-accent);
+  --jh-accent-soft: var(--t-accent-soft);
+  --jh-second: var(--t-second);
+}
+
+/* Shared components (SizeGrid, Load, Status, Bar) use the admin colors. */
+.pub-jahitin,
+.pub-jahitin :is(.site-tone, .jh-paper) {
+  --color-surface: var(--jh-surface);
+  --color-kraft: var(--jh-tint);
+  --color-line: var(--jh-line);
+  --color-ink: var(--jh-ink);
+  --color-muted: var(--jh-muted);
+  /* Not light-dark(): the build rewrites it and it breaks when color-scheme is set inline. */
+  --color-good: color-mix(in srgb, #1d6340 50%, var(--jh-ink));
+  --color-warn: color-mix(in srgb, #8a4b00 50%, var(--jh-ink));
+  --color-bad: color-mix(in srgb, #a02019 50%, var(--jh-ink));
+}
+
+.pub-jahitin .jh-paper {
+  color-scheme: var(--s-scheme, light);
+  background: var(--jh-surface);
+}
+
+/* The price ticket stays dark on every theme. */
+.pub-jahitin .jh-ticket {
+  --jh-primary: var(--s-primary, #b84222);
+  --jh-primary-hover: var(--s-primary-hover, #9c3519);
+  --jh-on: var(--s-on-primary, #ffffff);
+  --jh-glow: color-mix(in srgb, var(--s-primary, #b84222) 55%, #ffffff);
+  background: var(--jh-dark);
+  border: 1px solid var(--jh-dark-line);
+  color: #ffffff;
+}
+
+.pub-jahitin {
+  --site-wrap: 80.5rem;
+  --jh-dark: var(--s-dark, #141619);
+  --jh-dark-surface: var(--s-dark-2, #1e2126);
+  --jh-dark-line: var(--s-dark-line, #2d3138);
+  --jh-serif: var(--s-display, "Instrument Serif", Georgia, serif);
+  --jh-sans: var(--s-body, "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif);
+
+  min-height: 100dvh;
+  background: var(--jh-bg);
+  font-family: var(--jh-sans);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pub-jahitin .site-tone + .site-tone {
+  border-top: 1px solid var(--t-line);
+}
+
+.pub-jahitin :is(a[href], button:not(:disabled), summary, select, label[for], input[type="checkbox"], input[type="radio"]) {
+  cursor: pointer;
+}
+
+.pub-jahitin :is(button:disabled, input:disabled, select:disabled) {
+  cursor: not-allowed;
+}
+
+.pub-jahitin :focus-visible {
+  outline: 2.5px solid var(--jh-ink);
+  outline-offset: 2px;
+}
+
+.pub-jahitin .jh-ticket :focus-visible {
+  outline-color: #ffffff;
+}
+
+.pub-jahitin :is(h1, h2, h3):not(.site-core *),
+.pub-jahitin .jh-serif {
+  font-family: var(--jh-serif);
+  font-weight: var(--s-weight, 400);
+  letter-spacing: -0.015em;
+}
+
+.pub-jahitin .jh-h1 {
+  font-size: calc(clamp(2.9rem, 1.9rem + 4.4vw, 4.9rem) * var(--s-scale, 1));
+  line-height: 0.99;
+  text-wrap: balance;
+}
+
+.pub-jahitin .jh-h2 {
+  font-size: calc(clamp(2.25rem, 1.85rem + 1.6vw, 3rem) * var(--s-scale, 1));
+  line-height: 1.03;
+  text-wrap: balance;
+}
+
+.pub-jahitin .jh-sans-title {
+  font-family: var(--jh-sans);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.pub-jahitin .jh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: var(--s-radius-btn, 0.5rem);
+  font-family: var(--jh-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.pub-jahitin .jh-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.pub-jahitin .jh-btn:disabled {
+  opacity: 1;
+  background: #e5e0d7;
+  border-color: #cfc8bc;
+  color: #595e66;
+  cursor: not-allowed;
+}
+
+.pub-jahitin .jh-btn-primary {
+  background: var(--jh-primary);
+  color: var(--jh-on);
+  border: 1px solid var(--jh-primary);
+}
+
+.pub-jahitin .jh-btn-primary:hover:not(:disabled) {
+  background: var(--jh-primary-hover);
+  border-color: var(--jh-primary-hover);
+}
+
+.pub-jahitin .jh-btn-primary:disabled {
+  opacity: 1;
+  background: #3a3f47;
+  border-color: #545b66;
+  color: #e3e6ea;
+}
+
+.pub-jahitin .jh-btn-dark {
+  background: var(--jh-ink);
+  color: var(--jh-bg);
+  border: 1px solid var(--jh-ink);
+}
+
+.pub-jahitin .jh-btn-dark:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--jh-ink) 86%, var(--jh-bg));
+}
+
+.pub-jahitin .jh-btn-ghost {
+  background: transparent;
+  color: var(--jh-ink);
+  border: 1px solid var(--jh-line-strong);
+}
+
+.pub-jahitin .jh-btn-ghost:hover:not(:disabled) {
+  border-color: var(--jh-ink);
+  background: color-mix(in srgb, var(--jh-ink) 6%, transparent);
+}
+
+.pub-jahitin[data-button="garis"] .jh-btn-primary:not(:disabled),
+.pub-jahitin[data-button="garis"] .jh-btn-primary:hover:not(:disabled) {
+  background: transparent;
+  border-color: currentColor;
+  color: inherit;
+}
+
+.pub-jahitin[data-button="tebal"] .jh-btn {
+  border: 2px solid currentColor;
+  box-shadow: 3px 4px 0 color-mix(in srgb, currentColor 70%, transparent);
+}
+
+.pub-jahitin .jh-btn-light {
+  background: #ffffff;
+  color: #15171a;
+  border: 1px solid #ffffff;
+}
+
+.pub-jahitin .jh-btn-light:hover:not(:disabled) {
+  background: #f1ece2;
+}
+
+.pub-jahitin .jh-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--jh-bg) 96%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--jh-line);
+}
+
+.pub-jahitin .jh-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--jh-muted);
+}
+
+/* Override SizeGrid visually inside public studio without modifying shared admin component */
+.pub-jahitin .jahitin-size-wrap .size-grid {
+  font-family: var(--jh-sans);
+}
+
+.pub-jahitin .jahitin-size-wrap .sheet-grid {
+  border-top: 1px solid var(--jh-line);
+}
+
+.pub-jahitin .jahitin-size-wrap .line {
+  border-color: var(--jh-line);
+  padding-block: 0.45rem;
+}
+
+.pub-jahitin .jahitin-size-wrap .head {
+  color: var(--jh-muted);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-color: var(--jh-line-strong);
+}
+
+.pub-jahitin .jahitin-size-wrap .name {
+  font-family: var(--jh-sans);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--jh-ink);
+}
+
+.pub-jahitin .jahitin-size-wrap .name small {
+  color: var(--jh-accent);
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+
+.pub-jahitin .jahitin-size-wrap .qty {
+  border-color: var(--jh-line-strong);
+  border-radius: 0.55rem;
+  background: var(--jh-tint);
+  color: var(--jh-ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  height: 2.85rem;
+  transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.pub-jahitin .jahitin-size-wrap .qty:focus-visible {
+  outline: 2.5px solid var(--jh-accent);
+  outline-offset: 1px;
+  background: var(--jh-surface);
+  border-color: var(--jh-accent);
+}
+
+.pub-jahitin .jahitin-size-wrap .step {
+  border-color: var(--jh-line-strong);
+  border-radius: 0.55rem;
+  background: var(--jh-surface);
+  color: var(--jh-ink);
+  height: 2.85rem;
+  flex-basis: 2.85rem;
+}
+
+.pub-jahitin .jahitin-size-wrap .foot {
+  padding-top: 1rem;
+}
+
+.pub-jahitin .jahitin-size-wrap .foot .input {
+  border-radius: 0.5rem;
+  border-color: var(--jh-line-strong);
+  background: var(--jh-tint);
+  font-size: 0.9375rem;
+  padding-inline: 0.95rem;
+}
+
+.pub-jahitin .jahitin-size-wrap .foot .btn {
+  border-radius: 0.5rem;
+  border-color: var(--jh-ink);
+  font-family: var(--jh-sans);
+  font-size: 0.875rem;
+}
+
+.pub-jahitin .jahitin-size-wrap .foot strong {
+  font-size: 0.875rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.5rem;
+  background: var(--jh-tint);
+  color: var(--jh-ink);
+}
+
+@container (min-width: 560px) {
+  .pub-jahitin .jahitin-size-wrap .sheet-grid {
+    border-top: 0;
+  }
+  .pub-jahitin .jahitin-size-wrap .line {
+    border-right-color: var(--jh-line);
+    border-right-style: solid;
+  }
+  .pub-jahitin .jahitin-size-wrap .head {
+    border-right: 1px solid var(--jh-line-strong);
+  }
+  .pub-jahitin .jahitin-size-wrap .name,
+  .pub-jahitin .jahitin-size-wrap .head .name {
+    border-bottom: 1px solid var(--jh-line-strong);
+  }
+  .pub-jahitin .jahitin-size-wrap .qty {
+    border-width: 1px;
+  }
+}
+
+/* Smooth reveal for catalog photos */
+.pub-jahitin .jh-card-img {
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pub-jahitin .jh-look-card:hover .jh-card-img {
+  transform: scale(1.045);
+}
+
+.pub-jahitin .jh-modal-wrap dialog {
+  border-radius: 1.25rem 1.25rem 0 0;
+  font-family: var(--jh-sans);
+  border: 1px solid var(--jh-line);
+}
+
+@media (min-width: 640px) {
+  .pub-jahitin .jh-modal-wrap dialog {
+    border-radius: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pub-jahitin .jh-card-img,
+  .pub-jahitin .jh-btn {
+    transition: none;
+  }
+}

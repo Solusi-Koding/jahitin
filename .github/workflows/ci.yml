@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    # Pull requests from strangers must never run on our own server.
+    runs-on: ${{ github.event.repository.private && fromJSON('["self-hosted","Linux","X64","armour"]') || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.27'
+          cache: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Install frontend dependencies, typecheck & build
+        working-directory: frontend
+        run: |
+          npm ci --prefer-offline --no-audit --no-fund
+          npm run check
+          npm run build
+
+      - name: Run Go backend tests
+        working-directory: backend
+        run: go test -count=1 -v ./...
+
+      - name: Build single binary
+        run: make build
