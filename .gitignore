@@ -19,6 +19,7 @@ backend/.env.*
 *.sqlite-*
 *.db
 backend/storage/*.sqlite*
+backend/storage/*.log
 backend/storage/logs/
 backend/storage/uploads/
 backend/tests/storage/

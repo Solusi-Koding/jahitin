@@ -10,5 +10,6 @@ import (
 func Schedule(ctx context.Context, s *schedule.Schedule) {
 	// go.laravel.com/schedule evaluates time expressions in UTC.
 	// 17:00 UTC equals 00:00 WIB (Asia/Jakarta).
-	s.Command("demo:reset").DailyAt("17:00").WithoutOverlapping().When(DemoEnabled)
+	s.Command("demo:reset").DailyAt("17:00").WithoutOverlapping().When(DemoEnabled).
+		AppendOutputTo("storage/demo-reset.log")
 }
