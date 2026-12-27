@@ -130,12 +130,21 @@ func UpdateUser(r *web.Request) *web.Response {
 			return web.Fail(err)
 		}
 		values["password"] = hashed
+		values["remember_token"] = nil
+	}
+	if !form.IsActive {
+		values["remember_token"] = nil
 	}
 	if _, err := db.Table("users").Where("id", "=", id).Update(r, values); err != nil {
 		if db.IsUniqueViolation(err) {
 			return web.Invalid("email", "Email sudah dipakai pengguna lain.")
 		}
 		return web.Fail(err)
+	}
+	if (form.Password != "" || !form.IsActive) && models.CurrentUser(r).ID != id {
+		if _, err := db.Exec(r, "DELETE FROM sessions WHERE user_id = ?", id); err != nil {
+			return web.Fail(err)
+		}
 	}
 	return web.NoContent()
 }
