@@ -266,6 +266,17 @@ func TestInstallCreatesOnlyTheOwner(t *testing.T) {
 	client.PostJSON("/api/auth/login", map[string]any{"email": "budi@usaha.test", "password": "rahasia-sekali"}).AssertOK()
 }
 
+func TestForwardedHostIsIgnored(t *testing.T) {
+	t.Setenv("APP_URL", "")
+	body := testClient(t).WithIP("127.0.0.1").WithHeader("X-Forwarded-Host", "forged.test").WithHeader("X-Forwarded-Proto", "https").Get("/").AssertOK().Body
+	if strings.Contains(body, "forged.test") {
+		t.Fatal("a visitor can choose the host in our links")
+	}
+	if !strings.Contains(body, `content="https://`) {
+		t.Fatal("X-Forwarded-Proto from a trusted proxy was ignored")
+	}
+}
+
 func TestLoginAttemptsAreLimited(t *testing.T) {
 	client := testClient(t)
 	attempt := map[string]any{"email": "nobody@example.test", "password": "wrong-password"}

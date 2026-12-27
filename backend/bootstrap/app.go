@@ -29,6 +29,8 @@ func Options() laravel.Options {
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			// Without this, rate limits behind nginx or Traefik would count every visitor as one client.
 			m.TrustedProxies = []string{"127.0.0.1/32", "::1/128", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"}
+			// Cloudflare Tunnel passes X-Forwarded-Host along as the visitor sent it, so it must not decide our links.
+			m.TrustedHeaders = []string{"X-Forwarded-For", "X-Forwarded-Proto"}
 
 			// Share session + cookie encryption with /api so the Svelte SPA authenticates with HttpOnly session cookies.
 			for _, mw := range m.Web {
