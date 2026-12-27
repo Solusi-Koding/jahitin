@@ -54,7 +54,7 @@ jahitin/
 
 ## Quick Start (Single Binary)
 
-Requires Go 1.27+ and Node.js 22+. From the project folder:
+Requires Go 1.27.5+ and Node.js 22.12+. From the project folder:
 
 ```bash
 cd frontend && npm ci && cd ..
