@@ -3,7 +3,7 @@
 BINARY_OUT := dist/jahitin
 
 help:
-	@echo "Jahitin — Laravel Go (v0.5.0) + Svelte 5 Single-Binary Build"
+	@echo "Jahitin — Laravel Go (v0.7.0) + Svelte 5 Single-Binary Build"
 	@echo "  make setup         - Siapkan .env, migrasi SQLite, dan seed data demo"
 	@echo "  make dev-backend   - Jalankan backend Laravel Go (port 8000)"
 	@echo "  make dev-frontend  - Jalankan frontend Svelte Vite HMR (port 5173)"

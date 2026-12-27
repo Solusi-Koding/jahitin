@@ -1,6 +1,8 @@
 package auth
 
 import (
+	"errors"
+	"net/http"
 	"strings"
 
 	"go.laravel.com/auth"
@@ -30,6 +32,10 @@ func Login(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 	if err := auth.Attempt(r, strings.ToLower(strings.TrimSpace(form.Email)), form.Password, form.Remember); err != nil {
+		if limited, ok := errors.AsType[*web.Error](err); ok && limited.Status == http.StatusTooManyRequests {
+			return web.JSON(map[string]any{"message": "Terlalu banyak percobaan masuk. Tunggu sebentar lalu coba lagi."}).
+				WithStatus(limited.Status).WithHeader("Retry-After", limited.Header.Get("Retry-After"))
+		}
 		return web.Invalid("email", "Email atau kata sandi tidak valid.")
 	}
 	user := models.CurrentUser(r)

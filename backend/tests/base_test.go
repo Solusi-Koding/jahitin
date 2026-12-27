@@ -269,8 +269,19 @@ func TestInstallCreatesOnlyTheOwner(t *testing.T) {
 func TestLoginAttemptsAreLimited(t *testing.T) {
 	client := testClient(t)
 	attempt := map[string]any{"email": "nobody@example.test", "password": "wrong-password"}
-	for range 10 {
+	for range 5 {
 		client.PostJSON("/api/auth/login", attempt).AssertStatus(http.StatusUnprocessableEntity)
 	}
-	client.PostJSON("/api/auth/login", attempt).AssertStatus(http.StatusTooManyRequests)
+	limited := client.PostJSON("/api/auth/login", attempt).AssertStatus(http.StatusTooManyRequests)
+	if !strings.Contains(limited.Body, "Terlalu banyak percobaan masuk") || limited.Header.Get("Retry-After") == "" {
+		t.Fatalf("limited login answered %q, Retry-After %q", limited.Body, limited.Header.Get("Retry-After"))
+	}
+}
+
+func TestLoginAttemptsAcrossAccountsAreLimited(t *testing.T) {
+	client := testClient(t)
+	for i := range 10 {
+		client.PostJSON("/api/auth/login", map[string]any{"email": fmt.Sprintf("nobody%d@example.test", i), "password": "wrong-password"}).AssertStatus(http.StatusUnprocessableEntity)
+	}
+	client.PostJSON("/api/auth/login", map[string]any{"email": "nobody@example.test", "password": "wrong-password"}).AssertStatus(http.StatusTooManyRequests)
 }

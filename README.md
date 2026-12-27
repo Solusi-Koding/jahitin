@@ -40,7 +40,7 @@ Screenshots show the seeded demo data (`make setup`). Demo photos are credited i
 
 ## Architecture & Stack
 
-- **Backend (`backend/`)**: [Laravel for Go](https://github.com/laravel/go) (`go.laravel.com v0.5.0`), pure-Go SQLite, session authentication, and `go-pdf/fpdf` documents.
+- **Backend (`backend/`)**: [Laravel for Go](https://github.com/laravel/go) (`go.laravel.com v0.7.0`), pure-Go SQLite, session authentication, and `go-pdf/fpdf` documents.
 - **Frontend (`frontend/`)**: Svelte 5, Vite, Tailwind CSS v4, bundled Instrument Serif and Plus Jakarta Sans.
 - **Single binary**: `npm run build` writes into `backend/webdist/dist/`, which the Go build embeds with SPA fallback routing.
 
