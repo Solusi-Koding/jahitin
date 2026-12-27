@@ -183,7 +183,7 @@ func Track(r *web.Request) *web.Response {
 		"order_date": order.OrderDate, "deadline": order.Deadline, "customer_note": order.CustomerNote,
 		"design_status": order.DesignStatus, "total": order.Total, "paid": paid, "items": lines, "files": files,
 		"branch": map[string]string{"name": branch.Name, "address": branch.Address, "city": branch.City, "phone": branch.Phone},
-		"bank": map[string]string{"name": company.BankName, "number": company.BankAccountNumber, "holder": company.BankAccountHolder},
+		"bank":   map[string]string{"name": company.BankName, "number": company.BankAccountNumber, "holder": company.BankAccountHolder},
 	}).WithHeader("Cache-Control", "no-store").WithHeader("X-Robots-Tag", "noindex")
 }
 

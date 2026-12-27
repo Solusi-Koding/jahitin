@@ -8,6 +8,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"testing/fstest"
 	"time"
 
 	"go.laravel.com/db"
@@ -17,6 +18,7 @@ import (
 	"jahitin/database/seeders"
 	"jahitin/models"
 	"jahitin/services"
+	"jahitin/webdist"
 )
 
 func testEnv(url string) laraveltest.Option {
@@ -268,6 +270,10 @@ func TestInstallCreatesOnlyTheOwner(t *testing.T) {
 
 func TestForwardedHostIsIgnored(t *testing.T) {
 	t.Setenv("APP_URL", "")
+	// A fresh clone has no frontend build to serve.
+	built := webdist.Dist
+	webdist.Dist = fstest.MapFS{"index.html": {Data: []byte(`<html><head><meta property="og:image" content="/a.webp" /></head></html>`)}}
+	t.Cleanup(func() { webdist.Dist = built })
 	body := testClient(t).WithIP("127.0.0.1").WithHeader("X-Forwarded-Host", "forged.test").WithHeader("X-Forwarded-Proto", "https").Get("/").AssertOK().Body
 	if strings.Contains(body, "forged.test") {
 		t.Fatal("a visitor can choose the host in our links")
