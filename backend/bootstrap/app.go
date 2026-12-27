@@ -1,6 +1,8 @@
 package bootstrap
 
 import (
+	"os"
+
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
@@ -31,6 +33,10 @@ func Options() laravel.Options {
 			m.TrustedProxies = []string{"127.0.0.1/32", "::1/128", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"}
 			// Cloudflare Tunnel passes X-Forwarded-Host along as the visitor sent it, so it must not decide our links.
 			m.TrustedHeaders = []string{"X-Forwarded-For", "X-Forwarded-Proto"}
+
+			if origin := os.Getenv("EMBED_ORIGIN"); origin != "" {
+				m.Global.Prepend(embeddable{origin})
+			}
 
 			// Share session + cookie encryption with /api so the Svelte SPA authenticates with HttpOnly session cookies.
 			for _, mw := range m.Web {
