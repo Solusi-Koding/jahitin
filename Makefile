@@ -9,7 +9,7 @@ help:
 	@echo "  make dev-frontend  - Jalankan frontend Svelte Vite HMR (port 5173)"
 	@echo "  make build         - Build Svelte -> embed ke Laravel Go -> 1 binary ($(BINARY_OUT))"
 	@echo "  make test          - Jalankan svelte-check dan Go integration tests"
-	@echo "  make deploy        - Build & deploy via SSH + PM2 (pakai .env.deploy.local)"
+	@echo "  make deploy        - Build & deploy via SSH ke container Dokploy (pakai .env.deploy.local)"
 
 setup:
 	@test -f backend/.env || cp backend/.env.example backend/.env
